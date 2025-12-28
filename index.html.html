@@ -1,0 +1,1181 @@
+<!doctype html>
+<!--
+  INDU RAGS — MULTI-LANGUAGE LANDING PAGE (SK / EN / DE)
+  - Statická stránka: HTML + CSS + JS
+  - "Dynamická" až po pridaní backendu (napr. odosielanie formulára, sklad, cenník z DB)
+  - Logo: ulož ako indu-rags-logo.png do rovnakého priečinka ako tento súbor
+-->
+<html lang="sk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>INDU RAGS | Priemyselné čistiace handry 10 kg</title>
+  <meta name="description" content="INDU RAGS – bavlnené strojové handry (10 kg). Menšie odbery od 5 ks, veľkoobchod paletovo (42 ks). Dodávky po celom Slovensku." />
+  <meta name="theme-color" content="#0b0f14" />
+
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --bg2:#070a0f;
+      --card:#111826;
+      --text:#e8eef7;
+      --muted:#a8b3c7;
+      --line:rgba(255,255,255,.10);
+      --gold:#d6b25e;
+      --gold2:#ffd98a;
+      --silver:#cfd6e2;
+      --shadow: 0 14px 40px rgba(0,0,0,.45);
+      --shadow2: 0 10px 24px rgba(0,0,0,.22);
+      --radius:20px;
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1100px 640px at 22% -10%, rgba(214,178,94,.22), transparent 55%),
+        radial-gradient(900px 520px at 95% 10%, rgba(207,214,226,.18), transparent 55%),
+        radial-gradient(700px 520px at 40% 110%, rgba(214,178,94,.12), transparent 60%),
+        linear-gradient(180deg, var(--bg2), var(--bg) 35%, var(--bg2) 120%);
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
+
+    /* Top bar */
+    .top{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(140%) blur(12px);
+      background:rgba(11,15,20,.72);
+      border-bottom:1px solid var(--line);
+    }
+    .top .row{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; padding:12px 0;
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:950; letter-spacing:.2px}
+    .brand img{width:38px;height:38px;object-fit:contain;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+    .brand .name{display:flex; flex-direction:column; line-height:1.1}
+    .brand .name b{font-size:14px}
+    .brand .name small{font-size:12px; color:var(--muted); font-weight:800; letter-spacing:.25px}
+    .brand em{font-style:normal; color:var(--gold)}
+
+    nav{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; align-items:center}
+    nav a{color:var(--muted); font-weight:800; font-size:13px; padding:8px 10px; border-radius:12px}
+    nav a:hover{color:var(--text); background:rgba(255,255,255,.06)}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      color:var(--text); font-weight:900; letter-spacing:.2px;
+      box-shadow:0 10px 22px rgba(0,0,0,.18);
+      cursor:pointer;
+    }
+    .btn:hover{background:rgba(255,255,255,.09)}
+    .btn.primary{
+      border-color: rgba(214,178,94,.45);
+      background: linear-gradient(135deg, rgba(255,217,138,.95), rgba(214,178,94,.62));
+      color:#0b0f14;
+    }
+    .btn.primary:hover{filter:brightness(1.04)}
+    .btn.ghost{background:transparent}
+    .btn.small{padding:10px 12px; border-radius:12px; font-size:13px}
+
+    /* Hero */
+    .hero{padding:44px 0 20px}
+    .hero-grid{display:grid; grid-template-columns: 1.15fr .85fr; gap:16px; align-items:stretch}
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr;}
+      nav{display:none}
+    }
+
+    .panel{
+      background: linear-gradient(180deg, rgba(17,24,38,.92), rgba(17,24,38,.56));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .panel:before{
+      content:""; position:absolute; inset:auto -140px -160px auto; width:360px; height:360px;
+      background: radial-gradient(circle at 30% 30%, rgba(214,178,94,.22), transparent 60%);
+      transform: rotate(10deg);
+      pointer-events:none;
+    }
+
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px; border-radius:999px;
+      border:1px solid rgba(214,178,94,.25);
+      background:rgba(214,178,94,.08);
+      color:var(--silver);
+      font-weight:950;
+      font-size:12px;
+      letter-spacing:.35px;
+      text-transform:uppercase;
+    }
+    h1{margin:14px 0 10px; font-size:46px; line-height:1.06; letter-spacing:-.8px}
+    @media (max-width: 520px){h1{font-size:36px}}
+    .grad{
+      background: linear-gradient(135deg, var(--silver), #ffffff 22%, var(--gold2) 70%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .sub{color:var(--muted); font-size:16px; max-width:64ch; font-weight:650}
+
+    .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px}
+
+    .meta{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; color:var(--muted);
+      font-weight:850; font-size:13px;
+    }
+    .meta .pill{display:inline-flex; gap:8px; align-items:center; padding:10px 12px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.04)}
+
+    /* Right hero card */
+    .spec{display:flex; flex-direction:column; gap:12px; height:100%}
+    .badge{
+      padding:12px 14px; border-radius:16px; border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.04);
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      font-weight:950;
+    }
+    .badge small{color:var(--muted); font-weight:900}
+    .big{font-size:28px; letter-spacing:-.2px}
+
+    .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    .mini{
+      padding:14px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(0,0,0,.14), rgba(0,0,0,.08));
+      box-shadow: var(--shadow2);
+    }
+    .mini b{display:block; font-size:14px}
+    .mini span{color:var(--muted); font-weight:750; font-size:13px}
+
+    .photo{
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(255,217,138,.18), rgba(255,255,255,.06)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0, rgba(255,255,255,.06) 8px, transparent 8px, transparent 16px);
+      min-height:140px;
+      position:relative;
+      overflow:hidden;
+    }
+    .photo:after{
+      content:"";
+      position:absolute; inset:auto 14px 14px 14px;
+      color:rgba(255,255,255,.78);
+      font-weight:950;
+      font-size:12px;
+      letter-spacing:.2px;
+    }
+
+    section{padding:26px 0}
+    .title{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:14px}
+    .title h2{margin:0; font-size:24px; letter-spacing:-.2px}
+    .title p{margin:0; color:var(--muted); font-weight:750}
+
+    .cards{display:grid; grid-template-columns: repeat(12, 1fr); gap:14px}
+    .card{
+      grid-column: span 4;
+      background: linear-gradient(180deg, rgba(17,24,38,.92), rgba(17,24,38,.56));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+      min-height: 150px;
+    }
+    @media (max-width: 920px){.card{grid-column: span 6;}}
+    @media (max-width: 560px){.card{grid-column: span 12;}}
+    .card h3{margin:0 0 8px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-weight:650}
+
+    /* Pricing */
+    .price{grid-column: span 6; padding:20px; position:relative; overflow:hidden}
+    .price:before{
+      content:""; position:absolute; inset:-140px -160px auto auto; width:340px; height:340px;
+      background: radial-gradient(circle at 30% 30%, rgba(214,178,94,.26), transparent 62%);
+      transform: rotate(12deg);
+    }
+    .price h3{margin:0 0 6px; font-size:18px}
+    .tag{display:inline-flex; margin-top:10px; gap:8px; align-items:center; padding:8px 10px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--muted); font-weight:900; font-size:12px}
+    .num{font-size:38px; font-weight:980; letter-spacing:-.9px; margin:10px 0 6px}
+    .num small{font-size:14px; color:var(--muted); font-weight:900}
+    ul{margin:12px 0 0; padding:0; list-style:none; display:grid; gap:10px}
+    li{display:flex; gap:10px; align-items:flex-start; color:var(--muted); font-weight:750}
+    .dot{width:10px; height:10px; border-radius:99px; background:rgba(214,178,94,.95); margin-top:6px; box-shadow:0 0 0 3px rgba(214,178,94,.18)}
+    .price .cta{margin-top:16px}
+    .price.feature{border-color: rgba(214,178,94,.35)}
+
+    /* Calculator */
+    .calc{grid-column: span 12; padding:20px}
+    .calc-grid{display:grid; grid-template-columns: 1.1fr .9fr; gap:14px}
+    @media (max-width: 900px){.calc-grid{grid-template-columns:1fr}}
+    .calc .row{display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:12px}
+    label{display:block; font-weight:900; font-size:13px; color:var(--muted); margin:10px 0 8px}
+    input, select, textarea{
+      width:100%; padding:12px 12px; border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.18);
+      color:var(--text);
+      outline:none;
+    }
+    input:focus, select:focus, textarea:focus{border-color: rgba(214,178,94,.55); box-shadow:0 0 0 4px rgba(214,178,94,.12)}
+    textarea{min-height:120px; resize:vertical}
+
+    .quote{
+      border-radius:18px;
+      border:1px solid rgba(214,178,94,.22);
+      background:rgba(214,178,94,.08);
+      padding:14px;
+      color:var(--silver);
+      font-weight:900;
+    }
+    .quote .k{color:var(--muted); font-weight:900; font-size:12px; letter-spacing:.25px; text-transform:uppercase}
+    .quote .v{font-size:28px; letter-spacing:-.6px; margin-top:8px}
+    .quote .s{color:var(--muted); font-weight:750; margin-top:6px; font-size:13px}
+
+    /* FAQ */
+    .faq{grid-column: span 12; padding:18px}
+    details{border:1px solid var(--line); border-radius:16px; padding:14px; background:rgba(255,255,255,.03)}
+    details + details{margin-top:10px}
+    summary{cursor:pointer; font-weight:950}
+    details p{margin:10px 0 0; color:var(--muted); font-weight:700}
+
+    /* Contact */
+    .contact{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    @media (max-width: 900px){.contact{grid-template-columns:1fr}}
+    .hint{color:var(--muted); font-weight:750; font-size:13px; margin-top:10px}
+
+    /* Floating CTA */
+    .float{position:fixed; right:16px; bottom:16px; z-index:60; display:flex; gap:10px; align-items:center}
+    @media (max-width: 520px){.float{left:16px; right:16px;} .float .btn{flex:1}}
+
+    footer{padding:22px 0 34px; color:var(--muted); border-top:1px solid var(--line); margin-top:20px}
+    .foot{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-weight:750}
+
+    .ico{display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:7px; background:rgba(255,255,255,.06); border:1px solid var(--line)}
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="container">
+    <div class="row">
+      <a class="brand" href="#top" aria-label="INDU RAGS">
+        <img src="indu-rags-logo.png" alt="INDU RAGS logo" />
+        <span class="name">
+          <b>INDU <em>RAGS</em></b>
+          <small data-i18n="brand.tagline">Industrial Cleaning Rags</small>
+        </span>
+      </a>
+
+      <nav aria-label="Navigácia">
+        <div style="display:flex;gap:6px;margin-right:8px">
+          <button class="btn small ghost" type="button" onclick="setLang('sk')">SK</button>
+          <button class="btn small ghost" type="button" onclick="setLang('en')">EN</button>
+          <button class="btn small ghost" type="button" onclick="setLang('de')">DE</button>
+        </div>
+        <a href="#produkt" data-i18n="nav.product">Produkt</a>
+        <a href="#cennik" data-i18n="nav.pricing">Cenník</a>
+        <a href="#kalkulacka" data-i18n="nav.calculator">Kalkulačka</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
+      </nav>
+
+      <a class="btn primary" href="#kontakt" data-i18n="cta.inquiry">Dopyt / objednávka</a>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="container">
+  <div class="hero">
+    <div class="hero-grid">
+
+      <div class="panel">
+        <span class="kicker"><span class="ico">⚙</span> <span data-i18n="hero.kicker">priemyselné čistiace handry • dodávky po SR</span></span>
+
+        <h1>
+          <span class="grad" data-i18n="hero.h1a">Bavlnené strojové handry</span>
+          <span data-i18n="hero.h1b">v balení 10 kg</span>
+        </h1>
+
+        <p class="sub" data-i18n="hero.sub">
+          Pre servis, výrobu a údržbu. Menšie odbery od 5 ks (50 kg), veľkoobchod paletovo 42 ks / paleta (420 kg).
+          Stačí poslať množstvo + mesto a pošleme cenu s dopravou.
+        </p>
+
+        <div class="cta">
+          <a class="btn primary" href="#cennik" data-i18n="hero.btnPricing">Pozrieť cenník</a>
+          <a class="btn" href="#kalkulacka" data-i18n="hero.btnCalc">Rýchla kalkulačka</a>
+          <a class="btn ghost" href="#kontakt" data-i18n="hero.btnContact">Kontakt</a>
+        </div>
+
+        <div class="meta">
+          <div class="pill"><span class="ico">✓</span> <span data-i18n="hero.pill1">100% bavlna</span></div>
+          <div class="pill"><span class="ico">✓</span> <span data-i18n="hero.pill2">Jednotné balenie 10 kg</span></div>
+          <div class="pill"><span class="ico">✓</span> <span data-i18n="hero.pill3">Stabilné dodávky</span></div>
+          <div class="pill"><span class="ico">✓</span> <span data-i18n="hero.pill4">Celé Slovensko</span></div>
+        </div>
+      </div>
+
+      <aside class="panel spec" aria-label="Rýchle parametre">
+        <div class="badge">
+          <div>
+            <small data-i18n="spec.pack">Balenie</small>
+            <div class="big">10 kg</div>
+          </div>
+          <div style="text-align:right">
+            <small data-i18n="spec.pallet">Paleta</small>
+            <div class="big">42 ks</div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="mini">
+            <b data-i18n="spec.m1t">Menší odber</b>
+            <span data-i18n="spec.m1s">od 5 ks / 50 kg</span>
+          </div>
+          <div class="mini">
+            <b data-i18n="spec.m2t">Veľkoobchod</b>
+            <span data-i18n="spec.m2s">palety 420 kg</span>
+          </div>
+          <div class="mini">
+            <b data-i18n="spec.m3t">Doprava</b>
+            <span data-i18n="spec.m3s">kuriér / paletový prepravca</span>
+          </div>
+          <div class="mini">
+            <b data-i18n="spec.m4t">Doklady</b>
+            <span data-i18n="spec.m4s">faktúra, pravidelné dodávky</span>
+          </div>
+        </div>
+
+        <div class="photo" aria-label="Miesto na fotku produktu" data-photo-label></div>
+
+        <div class="mini" style="margin-top:auto">
+          <b data-i18n="spec.fastTitle">Najrýchlejšia objednávka</b>
+          <span data-i18n="spec.fastSub">„Počet ks/paliet + mesto/PSČ“ → odpovieme s dopravou a termínom.</span>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <section id="produkt">
+    <div class="title">
+      <h2 data-i18n="sec.product.title">Produkt</h2>
+      <p data-i18n="sec.product.sub">jednoducho, jasne, priemyselne</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3 data-i18n="product.c1t">INDU RAGS – čistiace handry</h3>
+        <p data-i18n="product.c1p">Lisované bavlnené handry pre servis, výrobu a údržbu. Praktické na oleje, mastnotu a bežné čistenie.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="product.c2t">Jednotné balenie 10 kg</h3>
+        <p data-i18n="product.c2p">Jedna skladová položka = jednoduchý nákup, sklad aj preprava. Ideálne na pravidelné dopĺňanie spotreby.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="product.c3t">Dodávky po celom SR</h3>
+        <p data-i18n="product.c3p">Menšie odbery posielame kuriérom. Palety riešime paletovou dopravou prepravcom (podľa lokality).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cennik">
+    <div class="title">
+      <h2 data-i18n="sec.pricing.title">Cenník</h2>
+      <p data-i18n="sec.pricing.sub">nastavené pre menšie odbery aj palety</p>
+    </div>
+
+    <div class="cards">
+      <div class="card price feature">
+        <h3 data-i18n="pricing.small.title">Menší odber</h3>
+        <div class="tag" data-i18n="pricing.small.tag">od 5 ks • 50 kg</div>
+        <div class="num" data-price="13.50"><span>13,50 €</span> <small data-i18n="pricing.perPack">/ balík (10 kg)</small></div>
+        <ul>
+          <li><span class="dot"></span> <span data-i18n="pricing.small.b1">Vhodné pre malé dielne a živnostníkov</span></li>
+          <li><span class="dot"></span> <span data-i18n="pricing.small.b2">Rýchle zaslanie kuriérom (podľa lokality)</span></li>
+          <li><span class="dot"></span> <span data-i18n="pricing.small.b3">Opakované dodávky bez viazanosti</span></li>
+        </ul>
+        <div class="cta">
+          <a class="btn primary" href="#kontakt" onclick="preset('5 ks (50 kg)');" data-i18n="pricing.small.btn">Chcem ponuku</a>
+          <a class="btn" href="#kalkulacka" data-i18n="pricing.calc.btn">Vypočítať</a>
+        </div>
+        <p class="hint" data-i18n="pricing.note">* Cena bez dopravy. Presnú dopravu pošleme podľa mesta/PSČ a množstva.</p>
+      </div>
+
+      <div class="card price">
+        <h3 data-i18n="pricing.wholesale.title">Veľkoobchod</h3>
+        <div class="tag" data-i18n="pricing.wholesale.tag">paleta • 42 ks (420 kg)</div>
+        <div class="num" data-price="9.50"><span>9,50 €</span> <small data-i18n="pricing.perPack">/ balík (10 kg)</small></div>
+        <ul>
+          <li><span class="dot"></span> <span data-i18n="pricing.wholesale.b1">Paletová cena pre stabilných odberateľov</span></li>
+          <li><span class="dot"></span> <span data-i18n="pricing.wholesale.b2">Paletová doprava prepravcom</span></li>
+          <li><span class="dot"></span> <span data-i18n="pricing.wholesale.b3">Ideálne pre výrobu, údržby, upratovacie firmy</span></li>
+        </ul>
+        <div class="cta">
+          <a class="btn primary" href="#kontakt" onclick="preset('1 paleta (42 ks)');" data-i18n="pricing.wholesale.btn">Dopyt palety</a>
+          <a class="btn" href="#kalkulacka" onclick="document.getElementById('typ').value='paleta'; calc();" data-i18n="pricing.calc.btn2">Kalkulovať</a>
+        </div>
+        <p class="hint" data-i18n="pricing.wholesale.note">* Pri pravidelných odberoch vieme nastaviť individuálne podmienky.</p>
+      </div>
+
+      <div class="card calc" id="kalkulacka">
+        <div class="title" style="margin-bottom:10px">
+          <h2 style="margin:0" data-i18n="calc.title">Rýchla kalkulačka</h2>
+          <p style="margin:0" data-i18n="calc.sub">orientačne bez dopravy</p>
+        </div>
+        <div class="calc-grid">
+          <div>
+            <p style="margin:0; color:var(--muted); font-weight:750" data-i18n="calc.lead">Zvoľ typ odberu a počet – ukážeme orientačnú cenu. Dopravu dopočítame podľa mesta.</p>
+
+            <div class="row">
+              <div>
+                <label for="typ" data-i18n="calc.type">Typ odberu</label>
+                <select id="typ" onchange="calc()">
+                  <option value="mensi" data-i18n="calc.optSmall">Menší odber (od 5 ks)</option>
+                  <option value="paleta" data-i18n="calc.optPallet">Paleta (42 ks)</option>
+                </select>
+              </div>
+              <div>
+                <label for="pocet" data-i18n="calc.count">Počet</label>
+                <input id="pocet" type="number" min="1" value="5" oninput="calc()" />
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <label data-i18n="calc.weight">Hmotnosť</label>
+                <input id="kg" readonly />
+              </div>
+              <div>
+                <label data-i18n="calc.packs">Počet balíkov</label>
+                <input id="baliky" readonly />
+              </div>
+            </div>
+
+            <div class="cta">
+              <a class="btn primary" href="#kontakt" onclick="fillFromCalc();" data-i18n="calc.btnInquiry">Poslať dopyt</a>
+              <button class="btn" type="button" onclick="calc(true)" data-i18n="calc.btnRecalc">Prepočítať</button>
+            </div>
+          </div>
+
+          <div class="quote" aria-label="Výsledok kalkulačky">
+            <div class="k" data-i18n="calc.resultTitle">Orientačná cena</div>
+            <div class="v" id="sum">—</div>
+            <div class="s" id="sumSub" data-i18n="calc.resultSub">Bez dopravy. Dopravu pošleme podľa mesta/PSČ.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vyhody">
+    <div class="title">
+      <h2 data-i18n="sec.why.title">Prečo INDU RAGS</h2>
+      <p data-i18n="sec.why.sub">čo je pre firmy dôležité</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3 data-i18n="why.c1t">Stála kvalita</h3>
+        <p data-i18n="why.c1p">V praxi rozhoduje opakovateľnosť. Cieľ je, aby si vedel objednať znova a vedel, čo príde.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="why.c2t">Rýchla komunikácia</h3>
+        <p data-i18n="why.c2p">Napíš množstvo + mesto. Pošleme cenu s dopravou a dostupnosť. Bez zbytočných krokov.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="why.c3t">Škálovanie odberu</h3>
+        <p data-i18n="why.c3p">Od 5 balíkov až po palety. Keď rastie spotreba, len navýšiš počet a ideš ďalej.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="title">
+      <h2 data-i18n="sec.faq.title">FAQ</h2>
+      <p data-i18n="sec.faq.sub">najčastejšie otázky</p>
+    </div>
+    <div class="cards">
+      <div class="card faq">
+        <details open>
+          <summary data-i18n="faq.q1">Aké je minimálne množstvo?</summary>
+          <p data-i18n="faq.a1">Menší odber je od 5 ks (50 kg). Veľkoobchod je paleta 42 ks (420 kg).</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q2">Ako riešite dopravu po Slovensku?</summary>
+          <p data-i18n="faq.a2">Menšie odbery posielame kuriérom. Palety riešime paletovou dopravou prepravcom. Cena závisí od mesta/PSČ.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q3">Je možné nastaviť pravidelné dodávky?</summary>
+          <p data-i18n="faq.a3">Áno. Pri pravidelných odberoch nastavíme jednoduchý režim objednávok a dohodnuté podmienky.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q4">Máte aj iné balenia než 10 kg?</summary>
+          <p data-i18n="faq.a4">Momentálne držíme jednotné balenie 10 kg kvôli rýchlosti, skladovosti a stabilnej cene.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="title">
+      <h2 data-i18n="sec.contact.title">Kontakt / dopyt</h2>
+      <p data-i18n="sec.contact.sub">odpovieme s cenou a dopravou</p>
+    </div>
+
+    <div class="panel contact">
+      <div>
+        <h3 style="margin:0 0 6px" data-i18n="contact.formTitle">Rýchly formulár</h3>
+        <p style="margin:0; color:var(--muted); font-weight:750" data-i18n="contact.formLead">Formulár je pripravený. Pre reálne odosielanie ho stačí prepojiť (Formspree / Netlify Forms / vlastný backend).</p>
+
+        <form onsubmit="return fakeSend(event)">
+          <label for="firma" data-i18n="contact.company">Firma / meno</label>
+          <input id="firma" name="firma" required />
+
+          <label for="email" data-i18n="contact.email">E-mail</label>
+          <input id="email" name="email" type="email" required />
+
+          <label for="tel" data-i18n="contact.phone">Telefón</label>
+          <input id="tel" name="tel" />
+
+          <label for="mnozstvo" data-i18n="contact.qty">Množstvo</label>
+          <input id="mnozstvo" name="mnozstvo" />
+
+          <label for="mesto" data-i18n="contact.city">Mesto / PSČ</label>
+          <input id="mesto" name="mesto" required />
+
+          <label for="sprava" data-i18n="contact.msg">Správa</label>
+          <textarea id="sprava" name="sprava"></textarea>
+
+          <div class="cta">
+            <button class="btn primary" type="submit" data-i18n="contact.send">Odoslať dopyt</button>
+            <a class="btn" href="#" onclick="copyEmail(); return false;" data-i18n="contact.copy">Skopírovať e-mail</a>
+          </div>
+          <p id="status" class="hint" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div>
+        <h3 style="margin:0 0 6px" data-i18n="contact.directTitle">Priamy kontakt</h3>
+        <div class="mini" style="margin-top:12px">
+          <b data-i18n="contact.directEmail">E-mail</b>
+          <span><span id="mail">temacompany@gmail.com</span></span>
+        </div>
+        <div class="mini" style="margin-top:12px">
+          <b data-i18n="contact.directPhone">Telefón</b>
+          <span>+421 949 035 921</span>
+        </div>
+        <div class="mini" style="margin-top:12px">
+          <b data-i18n="contact.invoice">Fakturácia</b>
+          <span>TE-MA company s.r.o. • IČO: 51063263 • Plášťovce 329, 935 82</span>
+        </div>
+        <div class="mini" style="margin-top:12px">
+          <b data-i18n="contact.tipTitle">Tip na rýchlu ponuku</b>
+          <span data-i18n="contact.tipText">Pošli „ks/palety + mesto/PSČ“ – odpovieme s dopravou a termínom.</span>
+        </div>
+
+        <p class="hint" style="margin-top:14px" data-i18n="contact.logoHint">Logo: ulož PNG súbor loga ako indu-rags-logo.png do toho istého priečinka ako tento HTML súbor.</p>
+        <p class="hint" style="margin-top:10px" data-i18n="contact.dynamicHint">Chceš z toho dynamickú stránku? Pridáme reálne odosielanie formulára, cenník z tabuľky/DB, skladové množstvá a automatické doklady.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <div>© <span id="year"></span> INDU RAGS</div>
+      <div data-i18n="footer.line">Industrial Cleaning Rags • Dodávky po celom Slovensku</div>
+    </div>
+  </footer>
+</main>
+
+<div class="float" aria-label="Rýchle tlačidlá">
+  <a class="btn primary" href="#kontakt" data-i18n="float.inquiry">Objednať / dopyt</a>
+  <a class="btn" href="#kalkulacka" data-i18n="float.calc">Kalkulačka</a>
+</div>
+
+<script>
+  // ===== i18n dictionary (SK/EN/DE) =====
+  const I18N = {
+    sk: {
+      'brand.tagline': 'Industrial Cleaning Rags',
+      'nav.product': 'Produkt',
+      'nav.pricing': 'Cenník',
+      'nav.calculator': 'Kalkulačka',
+      'nav.faq': 'FAQ',
+      'nav.contact': 'Kontakt',
+      'cta.inquiry': 'Dopyt / objednávka',
+
+      'hero.kicker': 'priemyselné čistiace handry • dodávky po SR',
+      'hero.h1a': 'Bavlnené strojové handry',
+      'hero.h1b': 'v balení 10 kg',
+      'hero.sub': 'Pre servis, výrobu a údržbu. Menšie odbery od 5 ks (50 kg), veľkoobchod paletovo 42 ks / paleta (420 kg). Stačí poslať množstvo + mesto a pošleme cenu s dopravou.',
+      'hero.btnPricing': 'Pozrieť cenník',
+      'hero.btnCalc': 'Rýchla kalkulačka',
+      'hero.btnContact': 'Kontakt',
+      'hero.pill1': '100% bavlna',
+      'hero.pill2': 'Jednotné balenie 10 kg',
+      'hero.pill3': 'Stabilné dodávky',
+      'hero.pill4': 'Celé Slovensko',
+
+      'spec.pack': 'Balenie',
+      'spec.pallet': 'Paleta',
+      'spec.m1t': 'Menší odber',
+      'spec.m1s': 'od 5 ks / 50 kg',
+      'spec.m2t': 'Veľkoobchod',
+      'spec.m2s': 'palety 420 kg',
+      'spec.m3t': 'Doprava',
+      'spec.m3s': 'kuriér / paletový prepravca',
+      'spec.m4t': 'Doklady',
+      'spec.m4s': 'faktúra, pravidelné dodávky',
+      'spec.fastTitle': 'Najrýchlejšia objednávka',
+      'spec.fastSub': '„Počet ks/paliet + mesto/PSČ“ → odpovieme s dopravou a termínom.',
+      'photo.label': 'Sem vlož fotku produktu',
+
+      'sec.product.title': 'Produkt',
+      'sec.product.sub': 'jednoducho, jasne, priemyselne',
+      'product.c1t': 'INDU RAGS – čistiace handry',
+      'product.c1p': 'Lisované bavlnené handry pre servis, výrobu a údržbu. Praktické na oleje, mastnotu a bežné čistenie.',
+      'product.c2t': 'Jednotné balenie 10 kg',
+      'product.c2p': 'Jedna skladová položka = jednoduchý nákup, sklad aj preprava. Ideálne na pravidelné dopĺňanie spotreby.',
+      'product.c3t': 'Dodávky po celom SR',
+      'product.c3p': 'Menšie odbery posielame kuriérom. Palety riešime paletovou dopravou prepravcom (podľa lokality).',
+
+      'sec.pricing.title': 'Cenník',
+      'sec.pricing.sub': 'nastavené pre menšie odbery aj palety',
+      'pricing.perPack': '/ balík (10 kg)',
+      'pricing.small.title': 'Menší odber',
+      'pricing.small.tag': 'od 5 ks • 50 kg',
+      'pricing.small.b1': 'Vhodné pre malé dielne a živnostníkov',
+      'pricing.small.b2': 'Rýchle zaslanie kuriérom (podľa lokality)',
+      'pricing.small.b3': 'Opakované dodávky bez viazanosti',
+      'pricing.small.btn': 'Chcem ponuku',
+      'pricing.calc.btn': 'Vypočítať',
+      'pricing.wholesale.title': 'Veľkoobchod',
+      'pricing.wholesale.tag': 'paleta • 42 ks (420 kg)',
+      'pricing.wholesale.b1': 'Paletová cena pre stabilných odberateľov',
+      'pricing.wholesale.b2': 'Paletová doprava prepravcom',
+      'pricing.wholesale.b3': 'Ideálne pre výrobu, údržby, upratovacie firmy',
+      'pricing.wholesale.btn': 'Dopyt palety',
+      'pricing.calc.btn2': 'Kalkulovať',
+      'pricing.note': '* Cena bez dopravy. Presnú dopravu pošleme podľa mesta/PSČ a množstva.',
+      'pricing.wholesale.note': '* Pri pravidelných odberoch vieme nastaviť individuálne podmienky.',
+
+      'calc.title': 'Rýchla kalkulačka',
+      'calc.sub': 'orientačne bez dopravy',
+      'calc.lead': 'Zvoľ typ odberu a počet – ukážeme orientačnú cenu. Dopravu dopočítame podľa mesta.',
+      'calc.type': 'Typ odberu',
+      'calc.optSmall': 'Menší odber (od 5 ks)',
+      'calc.optPallet': 'Paleta (42 ks)',
+      'calc.count': 'Počet',
+      'calc.weight': 'Hmotnosť',
+      'calc.packs': 'Počet balíkov',
+      'calc.btnInquiry': 'Poslať dopyt',
+      'calc.btnRecalc': 'Prepočítať',
+      'calc.resultTitle': 'Orientačná cena',
+      'calc.resultSub': 'Bez dopravy. Dopravu pošleme podľa mesta/PSČ.',
+      'calc.noteSmall': 'Menší odber je odporúčaný od 5 ks. Dopravu pošleme podľa mesta/PSČ.',
+      'calc.notePallet': 'Paletová doprava – cenu dopravy pošleme podľa mesta/PSČ.',
+      'calc.toast': 'Kalkulácia aktualizovaná. Pre presnú cenu doplníme dopravu podľa mesta.',
+
+      'sec.why.title': 'Prečo INDU RAGS',
+      'sec.why.sub': 'čo je pre firmy dôležité',
+      'why.c1t': 'Stála kvalita',
+      'why.c1p': 'V praxi rozhoduje opakovateľnosť. Cieľ je, aby si vedel objednať znova a vedel, čo príde.',
+      'why.c2t': 'Rýchla komunikácia',
+      'why.c2p': 'Napíš množstvo + mesto. Pošleme cenu s dopravou a dostupnosť. Bez zbytočných krokov.',
+      'why.c3t': 'Škálovanie odberu',
+      'why.c3p': 'Od 5 balíkov až po palety. Keď rastie spotreba, len navýšiš počet a ideš ďalej.',
+
+      'sec.faq.title': 'FAQ',
+      'sec.faq.sub': 'najčastejšie otázky',
+      'faq.q1': 'Aké je minimálne množstvo?',
+      'faq.a1': 'Menší odber je od 5 ks (50 kg). Veľkoobchod je paleta 42 ks (420 kg).',
+      'faq.q2': 'Ako riešite dopravu po Slovensku?',
+      'faq.a2': 'Menšie odbery posielame kuriérom. Palety riešime paletovou dopravou prepravcom. Cena závisí od mesta/PSČ.',
+      'faq.q3': 'Je možné nastaviť pravidelné dodávky?',
+      'faq.a3': 'Áno. Pri pravidelných odberoch nastavíme jednoduchý režim objednávok a dohodnuté podmienky.',
+      'faq.q4': 'Máte aj iné balenia než 10 kg?',
+      'faq.a4': 'Momentálne držíme jednotné balenie 10 kg kvôli rýchlosti, skladovosti a stabilnej cene.',
+
+      'sec.contact.title': 'Kontakt / dopyt',
+      'sec.contact.sub': 'odpovieme s cenou a dopravou',
+      'contact.formTitle': 'Rýchly formulár',
+      'contact.formLead': 'Formulár je pripravený. Pre reálne odosielanie ho stačí prepojiť (Formspree / Netlify Forms / vlastný backend).',
+      'contact.company': 'Firma / meno',
+      'contact.email': 'E-mail',
+      'contact.phone': 'Telefón',
+      'contact.qty': 'Množstvo',
+      'contact.city': 'Mesto / PSČ',
+      'contact.msg': 'Správa',
+      'contact.send': 'Odoslať dopyt',
+      'contact.copy': 'Skopírovať e-mail',
+      'contact.directTitle': 'Priamy kontakt',
+      'contact.directEmail': 'E-mail',
+      'contact.directPhone': 'Telefón',
+      'contact.invoice': 'Fakturácia',
+      'contact.tipTitle': 'Tip na rýchlu ponuku',
+      'contact.tipText': 'Pošli „ks/palety + mesto/PSČ“ – odpovieme s dopravou a termínom.',
+      'contact.logoHint': 'Logo: ulož PNG súbor loga ako indu-rags-logo.png do toho istého priečinka ako tento HTML súbor.',
+      'contact.dynamicHint': 'Chceš z toho dynamickú stránku? Pridáme reálne odosielanie formulára, cenník z tabuľky/DB, skladové množstvá a automatické doklady.',
+
+      'footer.line': 'Industrial Cleaning Rags • Dodávky po celom Slovensku',
+
+      'float.inquiry': 'Objednať / dopyt',
+      'float.calc': 'Kalkulačka',
+
+      'ph.company': 'Názov firmy alebo meno',
+      'ph.email': 'vas@email.sk',
+      'ph.phone': '+421 ...',
+      'ph.qty': 'napr. 5 ks (50 kg) alebo 1 paleta (42 ks)',
+      'ph.city': 'napr. Žilina 010 01',
+      'ph.msg': 'Fakturácia, termín, pravidelnosť – čo je dôležité?',
+
+      'status.copy': 'E-mail skopírovaný: ',
+      'status.demo': 'Formulár je zatiaľ demo. Ak chceš, prepojíme odosielanie (Formspree/Netlify) alebo urobíme jednoduchý backend.',
+    },
+
+    en: {
+      'brand.tagline': 'Industrial Cleaning Rags',
+      'nav.product': 'Product',
+      'nav.pricing': 'Pricing',
+      'nav.calculator': 'Calculator',
+      'nav.faq': 'FAQ',
+      'nav.contact': 'Contact',
+      'cta.inquiry': 'Inquiry / Order',
+
+      'hero.kicker': 'industrial cleaning rags • nationwide delivery',
+      'hero.h1a': 'Cotton industrial cleaning rags',
+      'hero.h1b': 'in 10 kg packs',
+      'hero.sub': 'For workshops, manufacturing and maintenance. Small orders from 5 packs (50 kg), wholesale by pallet 42 packs / pallet (420 kg). Send quantity + city and we will quote including transport.',
+      'hero.btnPricing': 'View pricing',
+      'hero.btnCalc': 'Quick calculator',
+      'hero.btnContact': 'Contact',
+      'hero.pill1': '100% cotton',
+      'hero.pill2': 'Standard 10 kg pack',
+      'hero.pill3': 'Reliable supply',
+      'hero.pill4': 'All Slovakia',
+
+      'spec.pack': 'Pack',
+      'spec.pallet': 'Pallet',
+      'spec.m1t': 'Small order',
+      'spec.m1s': 'from 5 packs / 50 kg',
+      'spec.m2t': 'Wholesale',
+      'spec.m2s': 'pallets 420 kg',
+      'spec.m3t': 'Shipping',
+      'spec.m3s': 'courier / pallet carrier',
+      'spec.m4t': 'Documents',
+      'spec.m4s': 'invoice, repeat supply',
+      'spec.fastTitle': 'Fastest way to order',
+      'spec.fastSub': '“Number of packs/pallets + city/postcode” → we reply with shipping and lead time.',
+      'photo.label': 'Add product photo here',
+
+      'sec.product.title': 'Product',
+      'sec.product.sub': 'simple, clear, industrial',
+      'product.c1t': 'INDU RAGS – cleaning rags',
+      'product.c1p': 'Compressed cotton rags for workshops, production and maintenance. Great for oils, grease and general cleaning.',
+      'product.c2t': 'Standard 10 kg pack',
+      'product.c2p': 'One SKU = easy purchasing, storage and shipping. Ideal for regular replenishment.',
+      'product.c3t': 'Nationwide delivery',
+      'product.c3p': 'Small orders via courier. Pallets via pallet transport (depends on location).',
+
+      'sec.pricing.title': 'Pricing',
+      'sec.pricing.sub': 'set for small orders and pallets',
+      'pricing.perPack': '/ pack (10 kg)',
+      'pricing.small.title': 'Small order',
+      'pricing.small.tag': 'from 5 packs • 50 kg',
+      'pricing.small.b1': 'Great for small workshops and sole traders',
+      'pricing.small.b2': 'Fast courier dispatch (by location)',
+      'pricing.small.b3': 'Repeat deliveries without commitments',
+      'pricing.small.btn': 'Request a quote',
+      'pricing.calc.btn': 'Calculate',
+      'pricing.wholesale.title': 'Wholesale',
+      'pricing.wholesale.tag': 'pallet • 42 packs (420 kg)',
+      'pricing.wholesale.b1': 'Pallet pricing for regular buyers',
+      'pricing.wholesale.b2': 'Pallet shipping by carrier',
+      'pricing.wholesale.b3': 'Ideal for manufacturing, maintenance, cleaning companies',
+      'pricing.wholesale.btn': 'Pallet inquiry',
+      'pricing.calc.btn2': 'Calculate',
+      'pricing.note': '* Price excludes shipping. We will confirm shipping based on city/postcode and quantity.',
+      'pricing.wholesale.note': '* For regular volumes we can agree individual terms.',
+
+      'calc.title': 'Quick calculator',
+      'calc.sub': 'approx. excluding shipping',
+      'calc.lead': 'Choose order type and quantity – we show an approximate price. Shipping is quoted based on city.',
+      'calc.type': 'Order type',
+      'calc.optSmall': 'Small order (from 5 packs)',
+      'calc.optPallet': 'Pallet (42 packs)',
+      'calc.count': 'Quantity',
+      'calc.weight': 'Weight',
+      'calc.packs': 'Number of packs',
+      'calc.btnInquiry': 'Send inquiry',
+      'calc.btnRecalc': 'Recalculate',
+      'calc.resultTitle': 'Approximate price',
+      'calc.resultSub': 'Excluding shipping. We quote shipping based on city/postcode.',
+      'calc.noteSmall': 'Small orders are recommended from 5 packs. Shipping depends on city/postcode.',
+      'calc.notePallet': 'Pallet shipping – we quote based on city/postcode.',
+      'calc.toast': 'Calculation updated. For final price we will add shipping based on city.',
+
+      'sec.why.title': 'Why INDU RAGS',
+      'sec.why.sub': 'what businesses care about',
+      'why.c1t': 'Consistent quality',
+      'why.c1p': 'Repeatability matters. The goal is that you can reorder and get what you expect.',
+      'why.c2t': 'Fast communication',
+      'why.c2p': 'Send quantity + city. We reply with price, shipping and availability. No extra steps.',
+      'why.c3t': 'Scales with your usage',
+      'why.c3p': 'From 5 packs up to pallets. When consumption grows, you just increase quantity.',
+
+      'sec.faq.title': 'FAQ',
+      'sec.faq.sub': 'common questions',
+      'faq.q1': 'What is the minimum order?',
+      'faq.a1': 'Small orders start from 5 packs (50 kg). Wholesale is 1 pallet: 42 packs (420 kg).',
+      'faq.q2': 'How do you ship across Slovakia?',
+      'faq.a2': 'Small orders via courier. Pallets via pallet carrier. Shipping depends on city/postcode.',
+      'faq.q3': 'Can we set up regular deliveries?',
+      'faq.a3': 'Yes. For regular volumes we set a simple reorder process and agreed terms.',
+      'faq.q4': 'Do you offer other pack sizes than 10 kg?',
+      'faq.a4': 'Currently we keep a single 10 kg pack for speed, availability and stable pricing.',
+
+      'sec.contact.title': 'Contact / inquiry',
+      'sec.contact.sub': 'we reply with price and shipping',
+      'contact.formTitle': 'Quick form',
+      'contact.formLead': 'The form is ready. To send real emails, connect it (Formspree / Netlify Forms / your own backend).',
+      'contact.company': 'Company / name',
+      'contact.email': 'Email',
+      'contact.phone': 'Phone',
+      'contact.qty': 'Quantity',
+      'contact.city': 'City / postcode',
+      'contact.msg': 'Message',
+      'contact.send': 'Send inquiry',
+      'contact.copy': 'Copy email',
+      'contact.directTitle': 'Direct contact',
+      'contact.directEmail': 'Email',
+      'contact.directPhone': 'Phone',
+      'contact.invoice': 'Billing',
+      'contact.tipTitle': 'Quick quote tip',
+      'contact.tipText': 'Send “packs/pallets + city/postcode” – we reply with shipping and lead time.',
+      'contact.logoHint': 'Logo: save your PNG as indu-rags-logo.png in the same folder as this HTML file.',
+      'contact.dynamicHint': 'Want it dynamic? We can add real form sending, pricing from a table/DB, stock levels and documents.',
+
+      'footer.line': 'Industrial Cleaning Rags • Nationwide delivery',
+
+      'float.inquiry': 'Order / inquiry',
+      'float.calc': 'Calculator',
+
+      'ph.company': 'Company or name',
+      'ph.email': 'you@email.com',
+      'ph.phone': '+421 ...',
+      'ph.qty': 'e.g. 5 packs (50 kg) or 1 pallet (42 packs)',
+      'ph.city': 'e.g. Žilina 010 01',
+      'ph.msg': 'Billing, preferred delivery, recurring orders…',
+
+      'status.copy': 'Email copied: ',
+      'status.demo': 'The form is currently a demo. If you want, we can connect sending (Formspree/Netlify) or add a simple backend.',
+    },
+
+    de: {
+      'brand.tagline': 'Industrial Cleaning Rags',
+      'nav.product': 'Produkt',
+      'nav.pricing': 'Preise',
+      'nav.calculator': 'Rechner',
+      'nav.faq': 'FAQ',
+      'nav.contact': 'Kontakt',
+      'cta.inquiry': 'Anfrage / Bestellung',
+
+      'hero.kicker': 'industrielle Putzlappen • Lieferung landesweit',
+      'hero.h1a': 'Industrielle Baumwoll-Putzlappen',
+      'hero.h1b': 'im 10-kg-Paket',
+      'hero.sub': 'Für Werkstätten, Produktion und Instandhaltung. Kleinabnahme ab 5 Paketen (50 kg), Großhandel palettenweise 42 Pakete / Palette (420 kg). Menge + Ort senden – wir erstellen ein Angebot inkl. Transport.',
+      'hero.btnPricing': 'Preise ansehen',
+      'hero.btnCalc': 'Schnellrechner',
+      'hero.btnContact': 'Kontakt',
+      'hero.pill1': '100% Baumwolle',
+      'hero.pill2': 'Standardpaket 10 kg',
+      'hero.pill3': 'Zuverlässige Lieferung',
+      'hero.pill4': 'Ganz Slowakei',
+
+      'spec.pack': 'Paket',
+      'spec.pallet': 'Palette',
+      'spec.m1t': 'Kleinabnahme',
+      'spec.m1s': 'ab 5 Paketen / 50 kg',
+      'spec.m2t': 'Großhandel',
+      'spec.m2s': 'Paletten 420 kg',
+      'spec.m3t': 'Versand',
+      'spec.m3s': 'Kurier / Palettenspedition',
+      'spec.m4t': 'Dokumente',
+      'spec.m4s': 'Rechnung, regelmäßige Lieferung',
+      'spec.fastTitle': 'Schnellste Bestellung',
+      'spec.fastSub': '„Anzahl Pakete/Paletten + Ort/PLZ“ → wir antworten mit Versand und Lieferzeit.',
+      'photo.label': 'Produktfoto hier einfügen',
+
+      'sec.product.title': 'Produkt',
+      'sec.product.sub': 'einfach, klar, industriell',
+      'product.c1t': 'INDU RAGS – Putzlappen',
+      'product.c1p': 'Gepresste Baumwoll-Lappen für Werkstatt, Produktion und Instandhaltung. Ideal für Öl, Fett und allgemeine Reinigung.',
+      'product.c2t': 'Standardpaket 10 kg',
+      'product.c2p': 'Ein Artikel = einfacher Einkauf, Lager und Versand. Ideal für regelmäßigen Bedarf.',
+      'product.c3t': 'Lieferung landesweit',
+      'product.c3p': 'Kleinmengen per Kurier. Paletten per Palettentransport (je nach Ort).',
+
+      'sec.pricing.title': 'Preisliste',
+      'sec.pricing.sub': 'für Kleinmengen und Paletten',
+      'pricing.perPack': '/ Paket (10 kg)',
+      'pricing.small.title': 'Kleinabnahme',
+      'pricing.small.tag': 'ab 5 Paketen • 50 kg',
+      'pricing.small.b1': 'Ideal für kleine Werkstätten und Selbstständige',
+      'pricing.small.b2': 'Schneller Versand per Kurier (je nach Ort)',
+      'pricing.small.b3': 'Wiederholte Lieferungen ohne Bindung',
+      'pricing.small.btn': 'Angebot anfordern',
+      'pricing.calc.btn': 'Berechnen',
+      'pricing.wholesale.title': 'Großhandel',
+      'pricing.wholesale.tag': 'Palette • 42 Pakete (420 kg)',
+      'pricing.wholesale.b1': 'Palettenpreis für regelmäßige Abnehmer',
+      'pricing.wholesale.b2': 'Palettenversand per Spedition',
+      'pricing.wholesale.b3': 'Ideal für Produktion, Instandhaltung, Reinigungsfirmen',
+      'pricing.wholesale.btn': 'Palettenanfrage',
+      'pricing.calc.btn2': 'Berechnen',
+      'pricing.note': '* Preis ohne Versand. Versandkosten nach Ort/PLZ und Menge.',
+      'pricing.wholesale.note': '* Bei regelmäßigen Mengen sind individuelle Konditionen möglich.',
+
+      'calc.title': 'Schnellrechner',
+      'calc.sub': 'ca. ohne Versand',
+      'calc.lead': 'Bestelltyp und Menge wählen – wir zeigen einen Richtpreis. Versand wird nach Ort kalkuliert.',
+      'calc.type': 'Bestelltyp',
+      'calc.optSmall': 'Kleinabnahme (ab 5 Paketen)',
+      'calc.optPallet': 'Palette (42 Pakete)',
+      'calc.count': 'Anzahl',
+      'calc.weight': 'Gewicht',
+      'calc.packs': 'Anzahl Pakete',
+      'calc.btnInquiry': 'Anfrage senden',
+      'calc.btnRecalc': 'Neu berechnen',
+      'calc.resultTitle': 'Richtpreis',
+      'calc.resultSub': 'Ohne Versand. Versand nach Ort/PLZ.',
+      'calc.noteSmall': 'Kleinabnahme empfohlen ab 5 Paketen. Versand nach Ort/PLZ.',
+      'calc.notePallet': 'Palettenversand – Angebot nach Ort/PLZ.',
+      'calc.toast': 'Berechnung aktualisiert. Für den Endpreis ergänzen wir den Versand nach Ort.',
+
+      'sec.why.title': 'Warum INDU RAGS',
+      'sec.why.sub': 'was für Firmen zählt',
+      'why.c1t': 'Konstante Qualität',
+      'why.c1p': 'Wiederholbarkeit zählt. Ziel: nachbestellen und genau wissen, was kommt.',
+      'why.c2t': 'Schnelle Kommunikation',
+      'why.c2p': 'Menge + Ort senden. Wir antworten mit Preis, Versand und Verfügbarkeit. Ohne Umwege.',
+      'why.c3t': 'Skaliert mit Ihrem Bedarf',
+      'why.c3p': 'Von 5 Paketen bis Paletten. Steigt der Verbrauch, erhöhen Sie einfach die Menge.',
+
+      'sec.faq.title': 'FAQ',
+      'sec.faq.sub': 'häufige Fragen',
+      'faq.q1': 'Was ist die Mindestmenge?',
+      'faq.a1': 'Kleinabnahme ab 5 Paketen (50 kg). Großhandel: 1 Palette = 42 Pakete (420 kg).',
+      'faq.q2': 'Wie funktioniert der Versand?',
+      'faq.a2': 'Kleinmengen per Kurier. Paletten per Spedition. Versandkosten nach Ort/PLZ.',
+      'faq.q3': 'Sind regelmäßige Lieferungen möglich?',
+      'faq.a3': 'Ja. Für regelmäßige Mengen definieren wir einen einfachen Nachbestellprozess und Konditionen.',
+      'faq.q4': 'Gibt es andere Packgrößen als 10 kg?',
+      'faq.a4': 'Aktuell führen wir ein Standardpaket 10 kg für schnelle Verfügbarkeit und stabile Preise.',
+
+      'sec.contact.title': 'Kontakt / Anfrage',
+      'sec.contact.sub': 'wir antworten mit Preis und Versand',
+      'contact.formTitle': 'Schnellformular',
+      'contact.formLead': 'Das Formular ist bereit. Für echte E-Mails verbinden Sie es (Formspree / Netlify Forms / eigener Backend).',
+      'contact.company': 'Firma / Name',
+      'contact.email': 'E-Mail',
+      'contact.phone': 'Telefon',
+      'contact.qty': 'Menge',
+      'contact.city': 'Ort / PLZ',
+      'contact.msg': 'Nachricht',
+      'contact.send': 'Anfrage senden',
+      'contact.copy': 'E-Mail kopieren',
+      'contact.directTitle': 'Direkter Kontakt',
+      'contact.directEmail': 'E-Mail',
+      'contact.directPhone': 'Telefon',
+      'contact.invoice': 'Rechnung',
+      'contact.tipTitle': 'Schnelles Angebot',
+      'contact.tipText': 'Senden Sie „Pakete/Paletten + Ort/PLZ“ – wir antworten mit Versand und Lieferzeit.',
+      'contact.logoHint': 'Logo: Speichern Sie Ihr PNG als indu-rags-logo.png im selben Ordner wie diese HTML-Datei.',
+      'contact.dynamicHint': 'Dynamisch gewünscht? Wir ergänzen echtes Formular, Preise aus Tabelle/DB, Lagerstand und Dokumente.',
+
+      'footer.line': 'Industrial Cleaning Rags • Lieferung landesweit',
+
+      'float.inquiry': 'Bestellen / Anfrage',
+      'float.calc': 'Rechner',
+
+      'ph.company': 'Firma oder Name',
+      'ph.email': 'you@email.com',
+      'ph.phone': '+421 ...',
+      'ph.qty': 'z.B. 5 Pakete (50 kg) oder 1 Palette (42 Pakete)',
+      'ph.city': 'z.B. Žilina 010 01',
+      'ph.msg': 'Rechnung, Liefertermin, regelmäßige Bestellungen…',
+
+      'status.copy': 'E-Mail kopiert: ',
+      'status.demo': 'Das Formular ist aktuell nur Demo. Wenn Sie möchten, verbinden wir den Versand (Formspree/Netlify) oder bauen ein einfaches Backend.',
+    }
+  };
+
+  const PLACEHOLDER_KEYS = {
+    firma: 'ph.company',
+    email: 'ph.email',
+    tel: 'ph.phone',
+    mnozstvo: 'ph.qty',
+    mesto: 'ph.city',
+    sprava: 'ph.msg'
+  };
+
+  let currentLang = 'sk';
+
+  function t(key){
+    return (I18N[currentLang] && I18N[currentLang][key]) ? I18N[currentLang][key] : (I18N.sk[key] || '');
+  }
+
+  function applyI18n(){
+    document.documentElement.lang = currentLang;
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const val = t(key);
+      if(!val) return;
+      el.textContent = val;
+    });
+
+    // Special: hero H1 has 2 parts
+    const h1a = document.querySelector('[data-i18n="hero.h1a"]');
+    const h1b = document.querySelector('[data-i18n="hero.h1b"]');
+    if(h1a) h1a.textContent = t('hero.h1a');
+    if(h1b) h1b.textContent = t('hero.h1b');
+
+    // Photo label
+    const photo = document.querySelector('[data-photo-label]');
+    if(photo){
+      // update the pseudo label via CSS content: use a data attr rendered using :after
+      photo.setAttribute('data-label', t('photo.label'));
+    }
+
+    // Placeholders
+    for(const id in PLACEHOLDER_KEYS){
+      const el = document.getElementById(id);
+      if(el) el.setAttribute('placeholder', t(PLACEHOLDER_KEYS[id]));
+    }
+
+    // Recalculate note texts
+    calc();
+
+    // Update title/description (basic)
+    if(currentLang === 'sk'){
+      document.title = 'INDU RAGS | Priemyselné čistiace handry 10 kg';
+    }
+    if(currentLang === 'en'){
+      document.title = 'INDU RAGS | Industrial Cleaning Rags 10 kg';
+    }
+    if(currentLang === 'de'){
+      document.title = 'INDU RAGS | Industrielle Putzlappen 10 kg';
+    }
+  }
+
+  function setLang(lang){
+    currentLang = (lang in I18N) ? lang : 'sk';
+    localStorage.setItem('indurags_lang', currentLang);
+    applyI18n();
+  }
+
+  // ===== Helpers =====
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function preset(text){
+    const m = document.getElementById('mnozstvo');
+    if(m) m.value = text;
+  }
+
+  function copyEmail(){
+    const mail = document.getElementById('mail').textContent.trim();
+    navigator.clipboard?.writeText(mail);
+    const el = document.getElementById('status');
+    el.textContent = t('status.copy') + mail;
+  }
+
+  function formatEUR(n){
+    try{
+      // Note: keep EUR formatting consistent; locale doesn't matter much for EN/DE here.
+      return new Intl.NumberFormat('sk-SK', { style:'currency', currency:'EUR' }).format(n);
+    } catch(e){
+      return (Math.round(n*100)/100).toFixed(2) + ' €';
+    }
+  }
+
+  // Kalkulačka (orientačne, bez dopravy)
+  function calc(showToast=false){
+    const typ = document.getElementById('typ').value;
+    const pocet = Math.max(1, parseInt(document.getElementById('pocet').value || '1', 10));
+
+    let baliky = 0;
+    let kg = 0;
+    let sum = 0;
+
+    if(typ === 'mensi'){
+      // pocet = počet balíkov
+      baliky = pocet;
+      kg = baliky * 10;
+      sum = baliky * 13.50;
+    } else {
+      // pocet = počet paliet
+      const palety = pocet;
+      baliky = palety * 42;
+      kg = baliky * 10;
+      sum = baliky * 9.50;
+    }
+
+    document.getElementById('baliky').value = baliky + ' ks';
+    document.getElementById('kg').value = kg + ' kg';
+    document.getElementById('sum').textContent = formatEUR(sum);
+
+    const note = (typ === 'mensi') ? t('calc.noteSmall') : t('calc.notePallet');
+    const sumSub = document.getElementById('sumSub');
+    if(sumSub) sumSub.textContent = note;
+
+    if(showToast){
+      const el = document.getElementById('status');
+      if(el) el.textContent = t('calc.toast');
+    }
+  }
+
+  function fillFromCalc(){
+    const typ = document.getElementById('typ').value;
+    const pocet = Math.max(1, parseInt(document.getElementById('pocet').value || '1', 10));
+    if(typ === 'mensi'){
+      preset(pocet + ' ks (10 kg balíky)');
+    } else {
+      preset(pocet + ' paleta(y) (42 ks/paleta)');
+    }
+  }
+
+  // Demo submit (bez backendu)
+  function fakeSend(e){
+    e.preventDefault();
+    const el = document.getElementById('status');
+    el.textContent = t('status.demo');
+    return false;
+  }
+
+  // Photo pseudo label via inline style using data attr
+  (function(){
+    const style = document.createElement('style');
+    style.textContent = `.photo[data-label]::after{content: attr(data-label);}`;
+    document.head.appendChild(style);
+  })();
+
+  // init lang
+  const saved = localStorage.getItem('indurags_lang');
+  if(saved && (saved in I18N)) currentLang = saved;
+  applyI18n();
+  calc();
+</script>
+
+</body>
+</html>
